@@ -60,10 +60,15 @@
   type="image/png"
   href="/assets/logo-sekolah-opt.png">
 <script>
-  // Mengarahkan pengguna yang sedang melakukan pemulihan password
-  if (window.location.hash.includes('type=recovery')) {
+  const sedangResetPassword =
+    window.location.search.includes('type=recovery') ||
+    window.location.hash.includes('type=recovery');
+
+  if (sedangResetPassword) {
     window.location.replace(
-      '/reset-password.html' + window.location.hash
+      '/reset-password.html' +
+      window.location.search +
+      window.location.hash
     );
   }
 </script>
